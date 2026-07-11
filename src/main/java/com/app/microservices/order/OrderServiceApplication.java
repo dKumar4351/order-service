@@ -1,4 +1,4 @@
-package com.app.microservices.orderservice;
+package com.app.microservices.order;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

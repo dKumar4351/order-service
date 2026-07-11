@@ -1,4 +1,4 @@
-package com.app.microservices.orderservice.dto;
+package com.app.microservices.order.dto;
 
 import java.math.BigDecimal;
 

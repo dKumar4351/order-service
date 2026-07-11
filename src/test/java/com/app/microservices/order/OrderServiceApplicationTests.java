@@ -1,5 +1,6 @@
-package com.app.microservices.orderservice;
+package com.app.microservices.order;
 
+import com.app.microservices.order.stubs.InventoryClientStub;
 import io.restassured.RestAssured;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeEach;
@@ -7,11 +8,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.cloud.contract.wiremock.AutoConfigureWireMock;
 import org.testcontainers.containers.MySQLContainer;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureWireMock(port = 0)
 class OrderServiceApplicationTests {
 
 	@ServiceConnection
@@ -35,12 +38,14 @@ class OrderServiceApplicationTests {
 
 		String placeOrderJson = """
 				{
-				    "skuCode": "iphone 15",
+				    "skuCode": "iphone_15",
 				    "price": 1000,
 				    "quantity": 1
 				
 				}
 				""";
+
+		InventoryClientStub.stubInventoryCall("iphone_15",1);
 
 		var responseBodyString = RestAssured.given()
 				.contentType("application/json")

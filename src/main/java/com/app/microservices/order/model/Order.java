@@ -1,4 +1,4 @@
-package com.app.microservices.orderservice.model;
+package com.app.microservices.order.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

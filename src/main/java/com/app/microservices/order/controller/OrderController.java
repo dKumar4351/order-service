@@ -1,7 +1,7 @@
-package com.app.microservices.orderservice.controller;
+package com.app.microservices.order.controller;
 
-import com.app.microservices.orderservice.dto.OrderRequest;
-import com.app.microservices.orderservice.service.OrderService;
+import com.app.microservices.order.dto.OrderRequest;
+import com.app.microservices.order.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
